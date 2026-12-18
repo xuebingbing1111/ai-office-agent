@@ -1,0 +1,35 @@
+# ===== Python 后端 =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# ===== 运行时数据：SQLite 库、上传与生成的文件、Agent 工作区 =====
+backend/storage/
+
+# ===== 密钥与本地配置（绝不入库，用 .env.example 作模板）=====
+.env
+backend/.env
+*.local
+
+# ===== Node 前端 =====
+node_modules/
+frontend/dist/
+*.log
+npm-debug.log*
+
+# ===== 截图与临时产物 =====
+frontend/shots/
+*.tmp
+
+# ===== IDE 与本地工具 =====
+.idea/
+.vscode/
+.workbuddy/
+
+# ===== 大文件：Docker 镜像导出包与本地笔记（不随仓库分发）=====
+ai-office-agent-2.3.2/
+项目代码研读总结.md
+note.txt

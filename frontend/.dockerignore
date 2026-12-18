@@ -1,0 +1,3 @@
+# 构建镜像时不需要发送给 Docker 的内容（node_modules 和 dist 都会在容器内重新生成）
+node_modules
+dist

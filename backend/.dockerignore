@@ -1,0 +1,8 @@
+# 构建镜像时不需要发送给 Docker 的内容（减小构建上下文、加快构建、避免泄露密钥）
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.env
+storage
+data

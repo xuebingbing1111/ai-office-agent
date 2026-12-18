@@ -1,0 +1,44 @@
+services:
+  # ---------- 后端：FastAPI + Deep Agents ----------
+  backend:
+    build:
+      context: ./backend          # 以 backend/ 目录作为构建上下文
+      dockerfile: Dockerfile
+    container_name: ai-office-agent-backend
+    restart: unless-stopped
+    # 运行时把 backend/.env 里的变量注入容器（镜像里不包含 .env，见 .dockerignore）
+    env_file:
+      - ./backend/.env
+    environment:
+      # 部署后浏览器访问前端用的地址（本地开发时仍是 http://localhost:5173）
+      FRONTEND_ORIGIN: http://localhost:8080
+    volumes:
+      # 数据持久化：容器内的 SQLite / 上传 / 生成文件 / 会话工作区 映射到宿主机
+      - ./backend/storage:/app/backend/storage
+    networks:
+      - office-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/api/health >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  # ---------- 前端：Nginx 托管 Vue 静态文件 + 反向代理 /api ----------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ai-office-agent-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy   # 等后端健康检查通过后再启动
+    ports:
+      - "8080:80"   # 宿主机 8080 -> 容器 80；浏览器访问 http://服务器IP:8080
+    networks:
+      - office-net
+
+networks:
+  office-net:
+    driver: bridge
